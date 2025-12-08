@@ -8,11 +8,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
+using System.IO;
 
 namespace ZsJZ_SM_Fortnite_project
 {
     public partial class Form1 : Form
     {
+        private List<Control> eredetiOldal = new List<Control>();
+        public int x = 10;
+        public int y = 50;
         public static List<string> names = new List<string>()
         {
             "PlayerOne",
@@ -79,6 +83,8 @@ namespace ZsJZ_SM_Fortnite_project
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            foreach (Control c in this.Controls)
+                eredetiOldal.Add(c);
             Random rnd = new Random();
             label1.Text = "";
             var veletlenNevek = names.OrderBy(x => rnd.Next()).Take(8).ToList();
@@ -92,8 +98,8 @@ namespace ZsJZ_SM_Fortnite_project
                 Pajzs = rnd.Next(0, 101),
                 Items = new List<Jatekos.Item>()
                 {
-                    new Jatekos.Item() { Name = "Medkit", Icon = "medkit_icon.png" },
-                    new Jatekos.Item() { Name = "Shield Potion", Icon = "shield_potion_icon.png" }
+                    new Jatekos.Item() { Name = "Boogiebomb", Icon = "boogiebomb.png" },
+                    new Jatekos.Item() { Name = "Bush", Icon = "bush.png" }
                 },
                 Kill = rnd.Next(0, 41)
             };
@@ -278,5 +284,145 @@ namespace ZsJZ_SM_Fortnite_project
             } Console.WriteLine();
             */
         }
+
+        private void ShowPlayerItems(string playerName)
+        {
+            this.Controls.Clear();
+
+            // Reset x és y pozíciók minden alkalommal
+            x = 10;
+            y = 50;
+
+            Label lbl = new Label();
+            lbl.ForeColor = Color.White;
+            lbl.Text = $"{playerName} cuccai:";
+            lbl.Location = new Point(10, 10);
+            lbl.AutoSize = true;
+            lbl.Font = new Font("Arial", 12, FontStyle.Bold);
+            this.Controls.Add(lbl);
+
+            string[] gunKepek = Directory.GetFiles(Application.StartupPath, "*_gun.png");
+            string[] itemKepek = Directory.GetFiles(Application.StartupPath, "*_item.png");
+            /*
+            if (gunKepek.Length < 5)
+            {
+                MessageBox.Show("Nincs elég fegyver kép (_gun.png)!");
+                VisszaAzEredetiOldalra();
+                return;
+            }
+
+            if (itemKepek.Length < 8)
+            {
+                MessageBox.Show("Nincs elég item kép (_item.png)!");
+                VisszaAzEredetiOldalra();
+                return;
+            }
+            */
+            Random rnd = new Random();
+
+            var kivalasztottGunok = gunKepek.OrderBy(x => rnd.Next()).Take(5).ToList();
+            var kivalasztottItemek = itemKepek.OrderBy(x => rnd.Next()).Take(8).ToList();
+
+            // Gun-ok (fegyverek) - első sor
+            foreach (var gun in kivalasztottGunok)
+            {
+                PictureBox pic = new PictureBox();
+                pic.Size = new Size(100, 100);
+                pic.Location = new Point(x, y);
+                pic.SizeMode = PictureBoxSizeMode.StretchImage;
+                pic.Image = LoadImageSafe(gun);
+
+                this.Controls.Add(pic);
+                x += 110;
+            }
+
+            // Item-ek - új sor
+            x = 10; // Reset x pozíció a második sorhoz
+            y = 170; // Új Y pozíció a második sorhoz
+
+            foreach (var item in kivalasztottItemek)
+            {
+                PictureBox pic = new PictureBox();
+                pic.Size = new Size(100, 100);
+                pic.Location = new Point(x, y);
+                pic.SizeMode = PictureBoxSizeMode.StretchImage;
+                pic.Image = LoadImageSafe(item);
+
+                this.Controls.Add(pic);
+                x += 110;
+            }
+
+            Button btnVissza = new Button();
+            btnVissza.Text = "Vissza";
+            btnVissza.Font = new Font("Arial", 12, FontStyle.Bold);
+            btnVissza.Size = new Size(120, 40);
+            btnVissza.Location = new Point(10, 300);
+            btnVissza.Click += BtnVissza_Click;
+
+            this.Controls.Add(btnVissza);
+        }
+
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label1.Text);
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label2.Text);
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label3.Text);
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label4.Text);
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label5.Text);
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label6.Text);
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label7.Text);
+        }
+
+        private void label36_Click(object sender, EventArgs e)
+        {
+            ShowPlayerItems(label36.Text);
+        }
+
+
+        private Image LoadImageSafe(string path)
+        {
+            using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read))
+            using (var ms = new MemoryStream())
+            {
+                fs.CopyTo(ms);
+                return Image.FromStream(ms);
+            }
+        }
+        private void BtnVissza_Click(object sender, EventArgs e)
+        {
+            this.Controls.Clear();
+
+            
+            foreach (Control c in eredetiOldal)
+            {
+                this.Controls.Add(c);
+            }
+        }
+
     }
 }

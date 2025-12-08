@@ -233,6 +233,7 @@
             this.label1.TabIndex = 1;
             this.label1.Text = "label1";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label2
             // 
@@ -793,6 +794,14 @@
             this.tlp.ResumeLayout(false);
             this.tlp.PerformLayout();
             this.ResumeLayout(false);
+            this.label1.Click += new System.EventHandler(this.label1_Click);
+            this.label2.Click += new System.EventHandler(this.label2_Click);
+            this.label3.Click += new System.EventHandler(this.label3_Click);
+            this.label4.Click += new System.EventHandler(this.label4_Click);
+            this.label5.Click += new System.EventHandler(this.label5_Click);
+            this.label6.Click += new System.EventHandler(this.label6_Click);
+            this.label7.Click += new System.EventHandler(this.label7_Click);
+            this.label36.Click += new System.EventHandler(this.label36_Click);
 
         }
 
